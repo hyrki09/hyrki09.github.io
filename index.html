@@ -3,143 +3,428 @@
 
 <head>
     <meta charset="UTF-8" />
-    <!-- 모바일에서도 화면 폭에 맞게 보이도록 설정 -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>김준혁 | Robot Software Developer</title>
-    <!-- 검색/링크 공유 시 보이는 설명 -->
-    <meta name="description" content="로봇 소프트웨어 개발자 김준혁의 포트폴리오" />
+    <title>김준혁 | Backend → Robot Software</title>
+    <meta name="description" content="웹캠 비전 입력으로 다관절 로봇 손(DG-5F)을 제어하는 원격조작 시스템을 독학으로 만든 백엔드 개발자 김준혁의 포트폴리오" />
+    <meta property="og:title" content="김준혁 | Backend → Robot Software" />
+    <meta property="og:description" content="시스템을 잇고, 숫자로 확인하는 개발자 김준혁입니다." />
+    <meta property="og:type" content="website" />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+    <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
     <link rel="stylesheet" href="style.css" />
 </head>
 
 <body>
 
-    <!-- ===== 상단 고정 내비게이션: 각 섹션 id로 이동 ===== -->
-    <header class="nav">
-        <a href="#" class="logo">JH.</a>
+    <header class="site-header">
+        <a href="#" class="name">김준혁</a>
         <nav>
-            <a href="#about">About</a>
-            <a href="#skills">Skills</a>
-            <a href="#projects">Projects</a>
-            <a href="#contact">Contact</a>
+            <a href="#why">강점</a>
+            <a href="#tele-delto">Tele-Delto</a>
+            <a href="#backtest">BackTest</a>
+            <a href="#skills">기술</a>
+            <a href="#contact">연락처</a>
         </nav>
     </header>
 
     <main>
-        <!-- ===== 1. About: 첫 화면에서 "나는 누구, 무엇을 잘함"을 한 문장으로 ===== -->
-        <section id="about" class="hero">
-            <p class="eyebrow">Robot Software Developer</p>
-            <h1>사람의 손 동작을<br />로봇의 움직임으로 옮기는 개발자</h1>
+        <!-- ===================== 소개 ===================== -->
+        <section class="intro">
+            <p class="role">백엔드 개발자, 로봇 소프트웨어 엔지니어 지원</p>
+            <h1>시스템을 잇고, 숫자로 확인하는<br />개발자 김준혁입니다.</h1>
             <p class="lead">
-                <!-- TODO: 본인 이야기로 2~3줄. 채용공고 키워드(Python, C++, ROS2, 비전 등)를 자연스럽게 녹이기 -->
-                웹캠 기반 핸드 트래킹으로 로봇 핸드 제어를 구현하고 있고,
-                Python 백테스트 엔진과 잡 큐·워커 구조의 백엔드를 설계해 본 경험이 있습니다.
+                백엔드 개발자로 외부 시스템 여러 개를 연동하고, 무거운 작업이 멈추지 않고 도는 서버를 만들어 왔습니다.
+                로봇 소프트웨어를 할 수 있다는 것을 말 대신 결과물로 보여드리려고,
+                웹캠 비전 입력으로 다관절 로봇 손 DG-5F가 제 손을 실시간으로 따라 움직이는 원격조작 시스템을 독학으로 만들었습니다.
             </p>
-            <div class="hero-links">
-                <a class="btn" href="#projects">프로젝트 보기</a>
-                <!-- TODO: GitHub 아이디로 교체 -->
-                <a class="btn ghost" href="https://github.com/YOUR_ID" target="_blank" rel="noopener">GitHub</a>
+
+            <!-- 직접 측정한 숫자만 -->
+            <dl class="figures">
+                <div>
+                    <dt>원격조작 전송 지연 (중앙값)</dt>
+                    <dd>2.2<span>ms</span></dd>
+                    <p>p95 3.0ms, 925프레임 손실 0</p>
+                </div>
+                <div>
+                    <dt>MuJoCo에서 구동한 DG-5F 관절</dt>
+                    <dd>20<span>개</span></dd>
+                    <p>내 손 동작으로 실시간 제어</p>
+                </div>
+                <div>
+                    <dt>백테스트 워커 메모리</dt>
+                    <dd>−74<span>%</span></dd>
+                    <p>3,916MB에서 1,017MB로</p>
+                </div>
+                <div>
+                    <dt>백테스트 플랫폼 테스트</dt>
+                    <dd>1,309<span>개</span></dd>
+                    <p>실패 0</p>
+                </div>
+            </dl>
+        </section>
+
+        <!-- ===================== 강점 ===================== -->
+        <section id="why" class="block">
+            <h2>로봇은 처음이지만, 일하는 방식은 처음이 아닙니다</h2>
+            <div class="block-body">
+                <p class="para">
+                    로봇 소프트웨어는 비전, 제어기, 로봇을 하나의 시스템으로 잇고 현장에서 멈추지 않게 만드는 일이라고 생각합니다.
+                    백엔드에서 여러 시스템을 이어 붙이고 안정적으로 돌리던 일과 닮았습니다.
+                </p>
+                <div class="scroll">
+                    <table class="compare stack">
+                        <thead>
+                            <tr>
+                                <th scope="col">원칙</th>
+                                <th scope="col">백엔드에서 한 일</th>
+                                <th scope="col">로봇 프로젝트에 적용</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row">시스템을 잇는다</th>
+                                <td data-l="백엔드">KRX, 증권사, 업비트, DART 4개 외부 API 연동. 데이터 누락 원인을 규명해 수집 소스 교체</td>
+                                <td data-l="로봇">비전(MediaPipe) → 관절 각도 → UDP → 로봇 모델로 이어지는 구조 설계. 통신만 ROS 2 토픽으로 바꿀 수 있게
+                                    경계를 나눔</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">측정하고 나서 바꾼다</th>
+                                <td data-l="백엔드">메모리 부족 원인을 5단계로 나눠 측정, 각 단계 결과가 같은지 해시로 확인</td>
+                                <td data-l="로봇">전송 지연을 p95까지 측정, 필터 계수별 떨림과 지연의 트레이드오프 실험 설계</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">멈추지 않게 만든다</th>
+                                <td data-l="백엔드">사용자 코드가 무한루프여도 워커가 죽지 않도록 프로세스 격리와 타임아웃, 작업 큐 동시성 제어</td>
+                                <td data-l="로봇">관절 가동 범위 밖 명령은 잘라내고, 밀린 패킷은 버리고 최신 자세만 전송</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
             </div>
         </section>
 
-        <!-- ===== 2. Skills: 지원 회사 공고 순서대로 배치하면 효과적 ===== -->
-        <section id="skills">
-            <h2>Skills</h2>
-            <div class="skill-grid">
-                <div class="skill-box">
-                    <h3>Robotics / Vision</h3>
-                    <!-- TODO: 실제로 써본 것만 남기기 -->
-                    <ul class="tags">
-                        <li>OpenCV</li>
-                        <li>MediaPipe</li>
-                        <li>ROS2</li>
-                    </ul>
+        <!-- ===================== Tele-Delto ===================== -->
+        <section id="tele-delto" class="block project">
+            <div class="project-title">
+                <h2>Tele-Delto</h2>
+                <p class="subtitle">웹캠 비전 기반 다관절 로봇 손 원격조작</p>
+                <dl class="meta">
+                    <div>
+                        <dt>기간</dt>
+                        <dd>2026.12 – 진행 중</dd>
+                    </div>
+                    <div>
+                        <dt>형태</dt>
+                        <dd>1인 개발, 독학</dd>
+                    </div>
+                    <div>
+                        <dt>환경</dt>
+                        <dd>시뮬레이션 (MuJoCo)</dd>
+                    </div>
+                    <div>
+                        <dt>코드</dt>
+                        <dd><a href="https://github.com/hyrki09/tele-delto" target="_blank"
+                                rel="noopener">github.com/hyrki09/tele-delto</a></dd>
+                    </div>
+                </dl>
+            </div>
+
+            <div class="block-body">
+                <div class="split">
+                    <!-- 데모 GIF가 생기면 이 figure 안을 <img src="assets/demo.gif" alt="..."> 로 교체 -->
+                    <figure class="drawing">
+                        <svg viewBox="0 0 300 340" role="img" aria-label="MediaPipe 손 랜드마크 21개와 관절 각도">
+                            <g class="bones">
+                                <polyline points="150,310 105,280 75,245 55,210 40,180" />
+                                <polyline points="150,310 110,190 102,140 98,108 95,80" />
+                                <polyline points="145,182 145,125 145,90 145,60" />
+                                <polyline points="180,190 186,138 190,105 193,78" />
+                                <polyline points="150,310 210,205 222,165 229,140 234,118" />
+                                <polyline points="110,190 145,182 180,190 210,205" />
+                            </g>
+                            <g class="joints">
+                                <circle cx="150" cy="310" r="4.5" />
+                                <circle cx="105" cy="280" r="3.5" />
+                                <circle cx="75" cy="245" r="3.5" />
+                                <circle cx="55" cy="210" r="3.5" />
+                                <circle cx="40" cy="180" r="3.5" />
+                                <circle cx="110" cy="190" r="3.5" />
+                                <circle cx="102" cy="140" r="3.5" class="hl" />
+                                <circle cx="98" cy="108" r="3.5" />
+                                <circle cx="95" cy="80" r="3.5" />
+                                <circle cx="145" cy="182" r="3.5" />
+                                <circle cx="145" cy="125" r="3.5" />
+                                <circle cx="145" cy="90" r="3.5" />
+                                <circle cx="145" cy="60" r="3.5" />
+                                <circle cx="180" cy="190" r="3.5" />
+                                <circle cx="186" cy="138" r="3.5" />
+                                <circle cx="190" cy="105" r="3.5" />
+                                <circle cx="193" cy="78" r="3.5" />
+                                <circle cx="210" cy="205" r="3.5" />
+                                <circle cx="222" cy="165" r="3.5" />
+                                <circle cx="229" cy="140" r="3.5" />
+                                <circle cx="234" cy="118" r="3.5" />
+                            </g>
+                            <path class="arc" d="M 100 126 A 14 14 0 0 1 113 135" />
+                            <g class="labels">
+                                <line x1="102" y1="140" x2="40" y2="128" />
+                                <text x="8" y="124">PIP 관절 θ</text>
+                                <line x1="150" y1="310" x2="200" y2="322" />
+                                <text x="204" y="326">손목 (0)</text>
+                                <line x1="95" y1="80" x2="60" y2="52" />
+                                <text x="14" y="46">검지 끝 (8)</text>
+                            </g>
+                        </svg>
+                        <figcaption>θ = arccos(v₁·v₂ / |v₁||v₂|). 뼈 두 마디의 벡터 사이 각으로 손가락별 MCP, PIP, DIP 굽힘 각도를 구합니다.
+                        </figcaption>
+                    </figure>
+
+                    <div>
+                        <p class="para">
+                            로봇 경험이 없는 상태에서 로봇 소프트웨어를 할 수 있다는 것을 증명하려고 시작했습니다.
+                            고가의 데이터 글러브 없이 웹캠 비전 입력만으로 사람 손을 추적해 DG-5F의 관절 명령으로 바꾸고,
+                            지연과 떨림을 측정해 개선합니다.
+                        </p>
+                        <p class="para">
+                            테솔로 ROS 2 튜토리얼을 읽다가 <code>fake_target</code>이 리타게팅 노드 대신 쓰는 테스트 입력이라는 점을 발견했고,
+                            그 자리를 실제 사람 손 입력으로 채우는 것을 목표로 잡았습니다.
+                        </p>
+
+                        <h3>처리 흐름</h3>
+                        <ol class="flow">
+                            <li><b>Webcam</b></li>
+                            <li><b>MediaPipe</b> 랜드마크 21개</li>
+                            <li><b>관절 각도</b> 15개</li>
+                            <li><b>EMA 필터</b> 떨림 제거</li>
+                            <li><b>UDP</b> 최신 패킷만</li>
+                            <li><b>joint_map.json</b> 관절 매핑</li>
+                            <li><b>MuJoCo</b> DG-5F 20관절</li>
+                        </ol>
+
+                        <h3>설계</h3>
+                        <ul class="list">
+                            <li><b>하드웨어 없이 테스트되는 핵심 로직.</b> <code>retarget/</code>는 numpy만 의존해서 웹캠과 시뮬레이터 없이 단위 테스트하고,
+                                GitHub Actions(Python 3.11, 3.12)로 매 push마다 검증합니다.</li>
+                            <li><b>로봇이 바뀌어도 코드는 그대로.</b> 관절 매핑, gain, offset을 JSON 설정으로 분리했습니다. 명령은 로봇 관절 가동 범위 안으로 잘라내서
+                                범위를 벗어난 값이 로봇에 가지 않습니다.</li>
+                            <li><b>ROS 2로 옮기기 쉬운 구조.</b> 웹캠과 시뮬레이터를 별도 프로세스로 나눴습니다(macOS GUI 메인 스레드 충돌 회피). 쌓인 패킷 중 최신
+                                자세만 사용합니다.</li>
+                        </ul>
+                    </div>
                 </div>
-                <div class="skill-box">
-                    <h3>Language</h3>
-                    <ul class="tags">
-                        <li>Python</li>
-                        <li>C++</li>
-                    </ul>
+
+                <div class="cols">
+                    <div>
+                        <h3>측정 결과</h3>
+                        <div class="bars">
+                            <div class="bar-row"><span>UDP 전송 중앙값</span><i><b style="width:6.6%"></b></i><em>2.2ms</em>
+                            </div>
+                            <div class="bar-row"><span>UDP 전송 p95</span><i><b style="width:9%"></b></i><em>3.0ms</em>
+                            </div>
+                            <div class="bar-row ref"><span>카메라 1프레임</span><i><b style="width:100%"></b></i><em>약
+                                    33ms</em></div>
+                        </div>
+                        <p class="note">925프레임 원격조작, 건너뛴 패킷 0. 프로세스를 나눠도 지연 손해는 카메라 한 프레임의 1/10 이하입니다. 같은 기기 안 프로세스 간
+                            구간만 측정한 값입니다.</p>
+                    </div>
+                    <div>
+                        <h3>트러블슈팅</h3>
+                        <p class="para small">
+                            MediaPipe가 설치는 되는데 실행되지 않았습니다. 패키지 정보에는 macOS 11 이상이라 적혀 있지만 1.3.0 바이너리는 실제로 macOS 15를
+                            요구했습니다.
+                            버전별 실제 최소 OS를 확인하고, setup 스크립트가 OS 버전에 맞는 MediaPipe를 고르도록 고쳤습니다.
+                        </p>
+                        <h3>다음 단계</h3>
+                        <ul class="list small">
+                            <li>ROS 2 Jazzy와 <code>tesollo_ros2</code> 연동, RViz 확인</li>
+                            <li>손가락 벌림(abduction)과 엄지 매핑 보정</li>
+                            <li>핵심 계산 C++ 포팅, Python 대비 속도 비교</li>
+                            <li>EMA 계수별 떨림·지연 실험, One Euro Filter 비교</li>
+                        </ul>
+                    </div>
                 </div>
-                <div class="skill-box">
-                    <h3>Backend / Infra</h3>
-                    <ul class="tags">
-                        <li>FastAPI</li>
-                        <li>Job Queue</li>
-                        <li>Docker</li>
-                        <li>Git</li>
-                    </ul>
-                </div>
+
+                <!-- 독학 기록: docs/DEVLOG.md 기준. 날짜가 늘어나면 li 추가 -->
+                <h3>독학 기록</h3>
+                <ol class="log">
+                    <li>
+                        <time>12.07</time>
+                        <p><b>테솔로 공개 자료부터 읽기.</b> <code>tesollo_model</code>, <code>tesollo_ros2</code>, 튜토리얼 저장소를 조사하고
+                            <code>fake_target</code> 자리를 실제 입력으로 채우는 것을 목표로 정했습니다.</p>
+                    </li>
+                    <li>
+                        <time>12.08</time>
+                        <p><b>내 손을 따라 움직이는 로봇 손 완성.</b> 개발 환경 구축(테스트 16개 통과), DG-5F 모델 관절 20개 확인, 웹캠 손 추적, MuJoCo 원격조작과
+                            전송 지연 측정까지 진행했습니다.</p>
+                    </li>
+                    <li class="next">
+                        <time>다음</time>
+                        <p><b>ROS 2로 옮기기.</b> Ubuntu와 ROS 2 Jazzy를 설치하고 <code>retarget/</code>를 노드로 감싸
+                            <code>tesollo_ros2</code> mock, RViz와 연결합니다.</p>
+                    </li>
+                </ol>
+                <p class="note">이 과정에서 새로 익힌 개념: 정기구학(<code>mj_forward</code>), 관절 가동 범위(URDF limit, MuJoCo joint
+                    range), 상대 벡터 기반 회전 불변 각도, 사람과 로봇 사이 리타게팅, publisher/subscriber 구조.
+                    <a href="https://github.com/hyrki09/tele-delto/blob/main/docs/DEVLOG.md" target="_blank"
+                        rel="noopener">개발 일지 전체 보기</a>
+                </p>
+
+                <p class="stack-line">Python, MediaPipe, MuJoCo, NumPy, UDP, pytest, GitHub Actions</p>
             </div>
         </section>
 
-        <!-- ===== 3. Projects: 카드 = 문제 → 내 역할 → 결과 수치 → 링크 ===== -->
-        <section id="projects">
-            <h2>Projects</h2>
-
-            <!-- 프로젝트 카드 1: 테솔로 지원이라면 이 카드를 맨 위에 -->
-            <article class="card featured">
-                <!-- 데모 GIF가 가장 강력함. assets 폴더에 넣고 경로만 바꾸기 -->
-                <img src="assets/hand-demo.gif" alt="웹캠 핸드 트래킹 데모" class="thumb" />
-                <div class="card-body">
-                    <div class="card-head">
-                        <h3>웹캠 기반 로봇 핸드 제어</h3>
-                        <span class="badge">진행 중</span>
+        <!-- ===================== BackTest Platform ===================== -->
+        <section id="backtest" class="block project">
+            <div class="project-title">
+                <h2>BackTest Platform</h2>
+                <p class="subtitle">국내 주식·암호화폐 전략을 과거 시세로 검증하는 플랫폼</p>
+                <dl class="meta">
+                    <div>
+                        <dt>기간</dt>
+                        <dd>2026.05 – 진행 중</dd>
                     </div>
-                    <dl>
-                        <dt>문제</dt>
-                        <dd><!-- TODO --> 고가의 데이터 글러브 없이 웹캠만으로 로봇 핸드(DG-5F 류)를 원격 조작할 수 있을까?</dd>
-                        <dt>내 역할</dt>
-                        <dd><!-- TODO --> 손 관절 21점 추출 → 관절 각도 계산 → 로봇 손가락 각도 매핑 파이프라인 1인 개발</dd>
-                        <dt>결과</dt>
-                        <dd><!-- TODO: 실제 측정값만! 예: 처리 속도 OO FPS, 지연 OO ms --> OO FPS / 지연 OO ms</dd>
-                    </dl>
-                    <ul class="tags">
-                        <li>Python</li>
-                        <li>OpenCV</li>
-                        <li>MediaPipe</li>
-                    </ul>
-                    <a class="link" href="https://github.com/YOUR_ID/REPO" target="_blank" rel="noopener">GitHub →</a>
-                </div>
-            </article>
-
-            <!-- 프로젝트 카드 2 -->
-            <article class="card">
-                <div class="card-body">
-                    <div class="card-head">
-                        <h3>백테스트 플랫폼</h3>
-                        <span class="badge team">팀 프로젝트</span>
+                    <div>
+                        <dt>형태</dt>
+                        <dd>2인 팀, 백엔드 리드</dd>
                     </div>
-                    <dl>
-                        <dt>문제</dt>
-                        <dd><!-- TODO --> 무거운 백테스트 연산이 API 응답을 막아 사용자가 오래 기다려야 했음</dd>
-                        <dt>내 역할</dt>
-                        <dd><!-- TODO --> Python 백테스트 엔진, 잡 큐·워커 구조 설계, 포트폴리오 백테스팅 기능(에픽 PR) 담당</dd>
-                        <dt>결과</dt>
-                        <dd><!-- TODO: 실제 수치 --> 응답 시간 OO → OO, 동시 처리 OO건</dd>
-                    </dl>
-                    <ul class="tags">
-                        <li>Python</li>
-                        <li>API</li>
-                        <li>Job Queue</li>
-                        <li>Worker</li>
-                    </ul>
-                    <!-- 저장소가 비공개면 이 링크 대신 아키텍처 이미지를 넣기 -->
-                    <a class="link" href="https://github.com/GrownBrothers/BackTest-Platform" target="_blank"
-                        rel="noopener">GitHub →</a>
+                    <div>
+                        <dt>역할</dt>
+                        <dd>기획, 설계, 백엔드 전체</dd>
+                    </div>
+                    <div>
+                        <dt>기록</dt>
+                        <dd><a href="https://github.com/hyrki09/backtest-platform" target="_blank"
+                                rel="noopener">github.com/hyrki09/backtest-platform</a></dd>
+                    </div>
+                </dl>
+            </div>
+
+            <div class="block-body">
+                <p class="para">
+                    일봉 시세 약 930만 행, 국내 주식 약 4,000종목과 암호화폐, 13.6년(3,335거래일) 구간을 다룹니다.
+                    원본 코드는 시세 데이터 재배포 약관과 보안 정리 때문에 비공개이고, 공개 저장소에 아키텍처와 문제 해결 과정을 정리했습니다.
+                </p>
+
+                <h3>측정으로 확인한 개선</h3>
+                <div class="scroll">
+                    <table class="results">
+                        <thead>
+                            <tr>
+                                <th scope="col">문제</th>
+                                <th scope="col" class="num">이전</th>
+                                <th scope="col" class="num">이후</th>
+                                <th scope="col" class="barcol">이후 / 이전</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row">5년 백테스트 워커 메모리</th>
+                                <td class="num">3,916MB</td>
+                                <td class="num">1,017MB</td>
+                                <td class="barcol"><i><b style="width:26%"></b></i></td>
+                            </tr>
+                            <tr>
+                                <th scope="row">시세 조회 (100종목 × 5년)</th>
+                                <td class="num">10.73초</td>
+                                <td class="num">0.31초</td>
+                                <td class="barcol"><i><b style="width:2.9%"></b></i></td>
+                            </tr>
+                            <tr>
+                                <th scope="row">스캔 동시 4건, 각 소요 시간</th>
+                                <td class="num">87초</td>
+                                <td class="num">15.8초</td>
+                                <td class="barcol"><i><b style="width:18%"></b></i></td>
+                            </tr>
+                            <tr>
+                                <th scope="row">스캔 중 다른 API 최대 지연</th>
+                                <td class="num">1.8초</td>
+                                <td class="num">9ms</td>
+                                <td class="barcol"><i><b style="width:0.5%"></b></i></td>
+                            </tr>
+                        </tbody>
+                    </table>
                 </div>
-            </article>
+
+                <div class="cols three">
+                    <div>
+                        <h3>메모리 부족 해결</h3>
+                        <p class="para small">ORM 세션, fork 이후 메모리 복사, 유니버스 크기, 행 객체 보유까지 원인을 하나씩 분리했습니다. 숫자 칼럼을 서버 커서로
+                            읽도록 바꿨고, 모든 단계에서 결과가 변경 전과 같은지 해시로 확인했습니다.</p>
+                    </div>
+                    <div>
+                        <h3>조회와 API 지연</h3>
+                        <p class="para small">종목마다 쿼리하던 N+1 구조를 벌크 쿼리로 바꾸고 <code>(market_id, timeframe, time)</code> 복합
+                            인덱스를 무중단(<code>CONCURRENTLY</code>)으로 만들었습니다. GIL에 묶인 스캔은 fork 자식 프로세스로 분리했습니다.</p>
+                    </div>
+                    <div>
+                        <h3>브로커 없는 작업 큐</h3>
+                        <p class="para small"><code>FOR UPDATE SKIP LOCKED</code>와 사용자 단위 advisory lock으로 사용자당 동시 1건을
+                            보장하고, 실제 PostgreSQL에서 8스레드 동시성 테스트를 5회 반복했습니다. Celery와 Redis는 검토 후 근거를 두고 보류했습니다.</p>
+                    </div>
+                    <div>
+                        <h3>데이터 정합성</h3>
+                        <p class="para small">대체거래소(NXT) 출범 뒤 거래량이 42~58% 빠진 원인을 찾아 수집 소스를 바꾸고, 9,103종목 × 5필드를 대조해 불일치
+                            0건을 확인했습니다. 생존자 편향은 point-in-time 유니버스로 해결했습니다.</p>
+                    </div>
+                    <div>
+                        <h3>사용자 코드 격리</h3>
+                        <p class="para small">사용자 전략 코드를 별도 프로세스에서 실행하고, 시간이 초과되면 terminate 후 kill로 회수합니다. import 허용 목록과
+                            builtins 제한을 둡니다.</p>
+                    </div>
+                    <div>
+                        <h3>테스트</h3>
+                        <p class="para small">테스트 1,309개, 실패 0. 아키텍처 테스트로 계층 의존 방향과 모델·스키마 불일치를 막고, 성능 개선은 결과가 같은지 확인한
+                            뒤에만 반영합니다.</p>
+                    </div>
+                </div>
+
+                <p class="stack-line">Python 3.11, FastAPI, PostgreSQL 16, SQLAlchemy, Alembic, APScheduler, Docker
+                    Compose</p>
+            </div>
         </section>
 
-        <!-- ===== 4. Contact ===== -->
-        <section id="contact">
-            <h2>Contact</h2>
-            <p>함께 로봇을 움직일 기회를 기다리고 있습니다.</p>
-            <ul class="contact-list">
-                <!-- TODO: 공개해도 되는 연락처만 -->
-                <li><a href="mailto:YOUR_EMAIL">Email</a></li>
-                <li><a href="https://github.com/YOUR_ID" target="_blank" rel="noopener">GitHub</a></li>
-            </ul>
+        <!-- ===================== 기술 ===================== -->
+        <section id="skills" class="block">
+            <h2>기술</h2>
+            <div class="block-body">
+                <dl class="skills">
+                    <div>
+                        <dt>로봇, 비전</dt>
+                        <dd>MediaPipe, MuJoCo, OpenCV, ROS 2 Jazzy <span class="learning">Tele-Delto를 만들며 독학 중</span>
+                        </dd>
+                    </div>
+                    <div>
+                        <dt>언어</dt>
+                        <dd>Python, Java, SQL, C++ <span class="learning">C++는 학습 중</span></dd>
+                    </div>
+                    <div>
+                        <dt>데이터, 백엔드</dt>
+                        <dd>FastAPI, PostgreSQL, SQLAlchemy, NumPy, pandas, Spring Boot</dd>
+                    </div>
+                    <div>
+                        <dt>품질, 인프라</dt>
+                        <dd>pytest, TDD, GitHub Actions, Docker Compose, Git</dd>
+                    </div>
+                </dl>
+            </div>
+        </section>
+
+        <!-- ===================== 연락처 ===================== -->
+        <section id="contact" class="block">
+            <h2>연락처</h2>
+            <div class="block-body">
+                <p class="para">
+                    로봇은 혼자 여기까지 배웠습니다. 이제 현장에서 더 빨리, 더 깊이 배우고 싶습니다.
+                    실제 로봇을 셋업하고 연동하며, 소프트웨어와 하드웨어 문제를 함께 푸는 엔지니어로 성장하고 싶습니다.
+                </p>
+                <ul class="contact-list">
+                    <!-- TODO: 공개해도 되는 이메일로 교체 -->
+                    <li><span>Email</span><a href="mailto:wnsclass0901@naver.com">wnsclass0901@naver.com</a></li>
+                    <li><span>GitHub</span><a href="https://github.com/hyrki09" target="_blank"
+                            rel="noopener">github.com/hyrki09</a></li>
+                </ul>
+            </div>
         </section>
     </main>
 
