@@ -1,26 +1,149 @@
-<!-- index.html : 이 파일 하나만 있어도 사이트가 열려요 -->
 <!DOCTYPE html>
 <html lang="ko">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>김준혁 | 포트폴리오</title>
+    <meta charset="UTF-8" />
+    <!-- 모바일에서도 화면 폭에 맞게 보이도록 설정 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>김준혁 | Robot Software Developer</title>
+    <!-- 검색/링크 공유 시 보이는 설명 -->
+    <meta name="description" content="로봇 소프트웨어 개발자 김준혁의 포트폴리오" />
+    <link rel="stylesheet" href="style.css" />
 </head>
 
 <body>
-    <section id="about">
-        <h1>로봇 SW 개발자를 꿈꾸는 김준혁입니다</h1>
-    </section>
-    <section id="projects">
-        <!-- 프로젝트 카드: 문제 → 내 역할 → 결과 → 링크 -->
-        <article>
-            <h2>웹캠 기반 로봇 핸드 제어</h2>
-            <p>문제: DG-5F 같은 로봇 핸드를 실물 없이 직관적으로 제어하기</p>
-            <p>역할: 손 인식 → 관절 각도 변환 구현</p>
-            <a href="저장소 링크">GitHub 보기</a>
-        </article>
-    </section>
+
+    <!-- ===== 상단 고정 내비게이션: 각 섹션 id로 이동 ===== -->
+    <header class="nav">
+        <a href="#" class="logo">JH.</a>
+        <nav>
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <main>
+        <!-- ===== 1. About: 첫 화면에서 "나는 누구, 무엇을 잘함"을 한 문장으로 ===== -->
+        <section id="about" class="hero">
+            <p class="eyebrow">Robot Software Developer</p>
+            <h1>사람의 손 동작을<br />로봇의 움직임으로 옮기는 개발자</h1>
+            <p class="lead">
+                <!-- TODO: 본인 이야기로 2~3줄. 채용공고 키워드(Python, C++, ROS2, 비전 등)를 자연스럽게 녹이기 -->
+                웹캠 기반 핸드 트래킹으로 로봇 핸드 제어를 구현하고 있고,
+                Python 백테스트 엔진과 잡 큐·워커 구조의 백엔드를 설계해 본 경험이 있습니다.
+            </p>
+            <div class="hero-links">
+                <a class="btn" href="#projects">프로젝트 보기</a>
+                <!-- TODO: GitHub 아이디로 교체 -->
+                <a class="btn ghost" href="https://github.com/YOUR_ID" target="_blank" rel="noopener">GitHub</a>
+            </div>
+        </section>
+
+        <!-- ===== 2. Skills: 지원 회사 공고 순서대로 배치하면 효과적 ===== -->
+        <section id="skills">
+            <h2>Skills</h2>
+            <div class="skill-grid">
+                <div class="skill-box">
+                    <h3>Robotics / Vision</h3>
+                    <!-- TODO: 실제로 써본 것만 남기기 -->
+                    <ul class="tags">
+                        <li>OpenCV</li>
+                        <li>MediaPipe</li>
+                        <li>ROS2</li>
+                    </ul>
+                </div>
+                <div class="skill-box">
+                    <h3>Language</h3>
+                    <ul class="tags">
+                        <li>Python</li>
+                        <li>C++</li>
+                    </ul>
+                </div>
+                <div class="skill-box">
+                    <h3>Backend / Infra</h3>
+                    <ul class="tags">
+                        <li>FastAPI</li>
+                        <li>Job Queue</li>
+                        <li>Docker</li>
+                        <li>Git</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== 3. Projects: 카드 = 문제 → 내 역할 → 결과 수치 → 링크 ===== -->
+        <section id="projects">
+            <h2>Projects</h2>
+
+            <!-- 프로젝트 카드 1: 테솔로 지원이라면 이 카드를 맨 위에 -->
+            <article class="card featured">
+                <!-- 데모 GIF가 가장 강력함. assets 폴더에 넣고 경로만 바꾸기 -->
+                <img src="assets/hand-demo.gif" alt="웹캠 핸드 트래킹 데모" class="thumb" />
+                <div class="card-body">
+                    <div class="card-head">
+                        <h3>웹캠 기반 로봇 핸드 제어</h3>
+                        <span class="badge">진행 중</span>
+                    </div>
+                    <dl>
+                        <dt>문제</dt>
+                        <dd><!-- TODO --> 고가의 데이터 글러브 없이 웹캠만으로 로봇 핸드(DG-5F 류)를 원격 조작할 수 있을까?</dd>
+                        <dt>내 역할</dt>
+                        <dd><!-- TODO --> 손 관절 21점 추출 → 관절 각도 계산 → 로봇 손가락 각도 매핑 파이프라인 1인 개발</dd>
+                        <dt>결과</dt>
+                        <dd><!-- TODO: 실제 측정값만! 예: 처리 속도 OO FPS, 지연 OO ms --> OO FPS / 지연 OO ms</dd>
+                    </dl>
+                    <ul class="tags">
+                        <li>Python</li>
+                        <li>OpenCV</li>
+                        <li>MediaPipe</li>
+                    </ul>
+                    <a class="link" href="https://github.com/YOUR_ID/REPO" target="_blank" rel="noopener">GitHub →</a>
+                </div>
+            </article>
+
+            <!-- 프로젝트 카드 2 -->
+            <article class="card">
+                <div class="card-body">
+                    <div class="card-head">
+                        <h3>백테스트 플랫폼</h3>
+                        <span class="badge team">팀 프로젝트</span>
+                    </div>
+                    <dl>
+                        <dt>문제</dt>
+                        <dd><!-- TODO --> 무거운 백테스트 연산이 API 응답을 막아 사용자가 오래 기다려야 했음</dd>
+                        <dt>내 역할</dt>
+                        <dd><!-- TODO --> Python 백테스트 엔진, 잡 큐·워커 구조 설계, 포트폴리오 백테스팅 기능(에픽 PR) 담당</dd>
+                        <dt>결과</dt>
+                        <dd><!-- TODO: 실제 수치 --> 응답 시간 OO → OO, 동시 처리 OO건</dd>
+                    </dl>
+                    <ul class="tags">
+                        <li>Python</li>
+                        <li>API</li>
+                        <li>Job Queue</li>
+                        <li>Worker</li>
+                    </ul>
+                    <!-- 저장소가 비공개면 이 링크 대신 아키텍처 이미지를 넣기 -->
+                    <a class="link" href="https://github.com/GrownBrothers/BackTest-Platform" target="_blank"
+                        rel="noopener">GitHub →</a>
+                </div>
+            </article>
+        </section>
+
+        <!-- ===== 4. Contact ===== -->
+        <section id="contact">
+            <h2>Contact</h2>
+            <p>함께 로봇을 움직일 기회를 기다리고 있습니다.</p>
+            <ul class="contact-list">
+                <!-- TODO: 공개해도 되는 연락처만 -->
+                <li><a href="mailto:YOUR_EMAIL">Email</a></li>
+                <li><a href="https://github.com/YOUR_ID" target="_blank" rel="noopener">GitHub</a></li>
+            </ul>
+        </section>
+    </main>
+
+    <footer>© 2026 김준혁</footer>
 </body>
 
 </html>
