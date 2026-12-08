@@ -115,6 +115,10 @@ main {
     font-weight: 700;
 }
 
+.lead + .lead {
+    margin-top: 10px;
+}
+
 .lead {
     max-width: 680px;
     margin-top: 22px;
@@ -502,6 +506,101 @@ tbody th {
 .log li.next time,
 .log li.next p {
     color: var(--faint);
+}
+
+/* ===== 스크린샷 ===== */
+.shot {
+    margin: 28px 0 8px;
+}
+
+.shot img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+    border: 1px solid var(--rule);
+}
+
+.shot figcaption {
+    margin-top: 10px;
+    font-size: .86rem;
+    color: var(--muted);
+    max-width: 720px;
+}
+
+/* ===== BackTest: 규모, 고민 표 ===== */
+.scale {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(7.5em, 1fr));
+    gap: 0 20px;
+    margin-top: 24px;
+    border-top: 1px solid var(--ink);
+}
+
+.scale > div {
+    padding-top: 10px;
+}
+
+.scale dt {
+    font-size: .8rem;
+    color: var(--faint);
+}
+
+.scale dd {
+    font-weight: 600;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+.story tbody th {
+    width: 28%;
+}
+
+.story td {
+    color: #2c3038;
+}
+
+.story td b {
+    color: var(--accent);
+}
+
+.para + .scroll,
+.para + .list {
+    margin-top: 16px;
+}
+
+.note + .para {
+    margin-top: 16px;
+}
+
+.results .diff {
+    color: var(--accent);
+    font-weight: 600;
+}
+
+/* ===== 경력 ===== */
+.job-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+}
+
+.job-head h3 {
+    margin: 0;
+    font-size: 1.15rem;
+}
+
+.job-period {
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.job-role {
+    color: var(--muted);
+    margin: 4px 0 18px;
 }
 
 /* ===== 기술 ===== */
