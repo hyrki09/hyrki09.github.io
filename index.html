@@ -92,8 +92,8 @@
                                 <th scope="row">시스템을 잇는다</th>
                                 <td data-l="백엔드">외부 판매처의 주문·납품 상태를 읽어 자사 사이트에 자동 반영하는 스케줄러 구현(실무). KRX, 증권사, 업비트, DART
                                     4개 API 연동</td>
-                                <td data-l="로봇">비전(MediaPipe) → 관절 각도 → UDP → 로봇 모델로 이어지는 구조 설계. 통신만 ROS 2 토픽으로 바꿀 수 있게
-                                    경계를 나눔</td>
+                                <td data-l="로봇">비전(MediaPipe) → 관절 각도 → UDP → 로봇 모델로 이어지는 구조 설계. 경계를 나눠 둔 덕분에 입력 노드 하나만
+                                    만들어 테솔로 ROS 2 드라이버(mock)에 연결</td>
                             </tr>
                             <tr>
                                 <th scope="row">측정하고 나서 바꾼다</th>
@@ -135,23 +135,28 @@
             </div>
         </section>
 
-        <!-- ===================== Tele-Delto ===================== -->
+        <!-- ===================== Tele-Delto =====================
+             출처: tele-delto-portfolio/portfolio.md. 수치는 모두 직접 측정한 값 -->
         <section id="tele-delto" class="block project">
             <div class="project-title">
                 <h2>Tele-Delto</h2>
-                <p class="subtitle">웹캠 비전 기반 다관절 로봇 손 원격조작</p>
+                <p class="subtitle">웹캠으로 테솔로 DG-5F 로봇 손 원격조작</p>
                 <dl class="meta">
                     <div>
                         <dt>기간</dt>
-                        <dd>2026.12 – 진행 중</dd>
+                        <dd>2026.12</dd>
                     </div>
                     <div>
                         <dt>형태</dt>
-                        <dd>1인 개발, 독학</dd>
+                        <dd>개인 프로젝트, 독학</dd>
                     </div>
                     <div>
                         <dt>환경</dt>
-                        <dd>시뮬레이션 (MuJoCo)</dd>
+                        <dd>macOS + Ubuntu 24.04 가상머신(UTM), ROS 2 Jazzy</dd>
+                    </div>
+                    <div>
+                        <dt>로봇</dt>
+                        <dd>DG-5F 오른손(관절 20개), 공식 ROS 2 드라이버의 mock hardware</dd>
                     </div>
                     <div>
                         <dt>코드</dt>
@@ -162,148 +167,250 @@
             </div>
 
             <div class="block-body">
-                <div class="split">
-                    <!-- 데모 GIF가 생기면 이 figure 안을 <img src="assets/demo.gif" alt="..."> 로 교체 -->
-                    <figure class="drawing">
-                        <svg viewBox="0 0 300 340" role="img" aria-label="MediaPipe 손 랜드마크 21개와 관절 각도">
-                            <g class="bones">
-                                <polyline points="150,310 105,280 75,245 55,210 40,180" />
-                                <polyline points="150,310 110,190 102,140 98,108 95,80" />
-                                <polyline points="145,182 145,125 145,90 145,60" />
-                                <polyline points="180,190 186,138 190,105 193,78" />
-                                <polyline points="150,310 210,205 222,165 229,140 234,118" />
-                                <polyline points="110,190 145,182 180,190 210,205" />
-                            </g>
-                            <g class="joints">
-                                <circle cx="150" cy="310" r="4.5" />
-                                <circle cx="105" cy="280" r="3.5" />
-                                <circle cx="75" cy="245" r="3.5" />
-                                <circle cx="55" cy="210" r="3.5" />
-                                <circle cx="40" cy="180" r="3.5" />
-                                <circle cx="110" cy="190" r="3.5" />
-                                <circle cx="102" cy="140" r="3.5" class="hl" />
-                                <circle cx="98" cy="108" r="3.5" />
-                                <circle cx="95" cy="80" r="3.5" />
-                                <circle cx="145" cy="182" r="3.5" />
-                                <circle cx="145" cy="125" r="3.5" />
-                                <circle cx="145" cy="90" r="3.5" />
-                                <circle cx="145" cy="60" r="3.5" />
-                                <circle cx="180" cy="190" r="3.5" />
-                                <circle cx="186" cy="138" r="3.5" />
-                                <circle cx="190" cy="105" r="3.5" />
-                                <circle cx="193" cy="78" r="3.5" />
-                                <circle cx="210" cy="205" r="3.5" />
-                                <circle cx="222" cy="165" r="3.5" />
-                                <circle cx="229" cy="140" r="3.5" />
-                                <circle cx="234" cy="118" r="3.5" />
-                            </g>
-                            <path class="arc" d="M 100 126 A 14 14 0 0 1 113 135" />
-                            <g class="labels">
-                                <line x1="102" y1="140" x2="40" y2="128" />
-                                <text x="8" y="124">PIP 관절 θ</text>
-                                <line x1="150" y1="310" x2="200" y2="322" />
-                                <text x="204" y="326">손목 (0)</text>
-                                <line x1="95" y1="80" x2="60" y2="52" />
-                                <text x="14" y="46">검지 끝 (8)</text>
-                            </g>
-                        </svg>
-                        <figcaption>θ = arccos(v₁·v₂ / |v₁||v₂|). 뼈 두 마디의 벡터 사이 각으로 손가락별 MCP, PIP, DIP 굽힘 각도를 구합니다.
-                        </figcaption>
-                    </figure>
-
-                    <div>
-                        <p class="para">
-                            로봇 경험은 없었지만, 로봇 소프트웨어가 어떻게 돌아가는지 궁금해서 직접 만들어 보며 시작했습니다.
-                            고가의 데이터 글러브 없이 웹캠 비전 입력만으로 사람 손을 추적해 DG-5F의 관절 명령으로 바꾸고,
-                            지연과 떨림을 측정해 개선합니다.
-                        </p>
-                        <p class="para">
-                            테솔로 ROS 2 튜토리얼을 읽다가 <code>fake_target</code>이 리타게팅 노드 대신 쓰는 테스트 입력이라는 점을 발견했고,
-                            그 자리를 실제 사람 손 입력으로 채우는 것을 목표로 잡았습니다.
-                        </p>
-
-                        <h3>처리 흐름</h3>
-                        <ol class="flow">
-                            <li><b>Webcam</b></li>
-                            <li><b>MediaPipe</b> 랜드마크 21개</li>
-                            <li><b>관절 각도</b> 15개</li>
-                            <li><b>EMA 필터</b> 떨림 제거</li>
-                            <li><b>UDP</b> 최신 패킷만</li>
-                            <li><b>joint_map.json</b> 관절 매핑</li>
-                            <li><b>MuJoCo</b> DG-5F 20관절</li>
-                        </ol>
-
-                        <h3>설계</h3>
-                        <ul class="list">
-                            <li><b>하드웨어 없이 테스트되는 핵심 로직.</b> <code>retarget/</code>는 numpy만 의존해서 웹캠과 시뮬레이터 없이 단위 테스트하고,
-                                GitHub Actions(Python 3.11, 3.12)로 매 push마다 검증합니다.</li>
-                            <li><b>로봇이 바뀌어도 코드는 그대로.</b> 관절 매핑, gain, offset을 JSON 설정으로 분리했습니다. 명령은 로봇 관절 가동 범위 안으로 잘라내서
-                                범위를 벗어난 값이 로봇에 가지 않습니다.</li>
-                            <li><b>ROS 2로 옮기기 쉬운 구조.</b> 웹캠과 시뮬레이터를 별도 프로세스로 나눴습니다(macOS GUI 메인 스레드 충돌 회피). 쌓인 패킷 중 최신
-                                자세만 사용합니다.</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div class="cols">
-                    <div>
-                        <h3>측정 결과</h3>
-                        <div class="bars">
-                            <div class="bar-row"><span>UDP 전송 중앙값</span><i><b style="width:6.6%"></b></i><em>2.2ms</em>
-                            </div>
-                            <div class="bar-row"><span>UDP 전송 p95</span><i><b style="width:9%"></b></i><em>3.0ms</em>
-                            </div>
-                            <div class="bar-row ref"><span>카메라 1프레임</span><i><b style="width:100%"></b></i><em>약
-                                    33ms</em></div>
-                        </div>
-                        <p class="note">925프레임 원격조작, 건너뛴 패킷 0. 프로세스를 나눠도 지연 손해는 카메라 한 프레임의 1/10 이하입니다. 같은 기기 안 프로세스 간
-                            구간만 측정한 값입니다.</p>
-                    </div>
-                    <div>
-                        <h3>트러블슈팅</h3>
-                        <p class="para small">
-                            MediaPipe가 설치는 되는데 실행되지 않았습니다. 패키지 정보에는 macOS 11 이상이라 적혀 있지만 1.3.0 바이너리는 실제로 macOS 15를
-                            요구했습니다.
-                            버전별 실제 최소 OS를 확인하고, setup 스크립트가 OS 버전에 맞는 MediaPipe를 고르도록 고쳤습니다.
-                        </p>
-                        <h3>다음 단계</h3>
-                        <ul class="list small">
-                            <li>ROS 2 Jazzy와 <code>tesollo_ros2</code> 연동, RViz 확인</li>
-                            <li>손가락 벌림(abduction)과 엄지 매핑 보정</li>
-                            <li>핵심 계산 C++ 포팅, Python 대비 속도 비교</li>
-                            <li>EMA 계수별 떨림·지연 실험, One Euro Filter 비교</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <!-- 독학 기록: docs/DEVLOG.md 기준. 날짜가 늘어나면 li 추가 -->
-                <h3>독학 기록</h3>
-                <ol class="log">
-                    <li>
-                        <time>12.07</time>
-                        <p><b>테솔로 공개 자료부터 읽기.</b> <code>tesollo_model</code>, <code>tesollo_ros2</code>, 튜토리얼 저장소를 조사하고
-                            <code>fake_target</code> 자리를 실제 입력으로 채우는 것을 목표로 정했습니다.
-                        </p>
-                    </li>
-                    <li>
-                        <time>12.08</time>
-                        <p><b>내 손을 따라 움직이는 로봇 손 완성.</b> 개발 환경 구축(테스트 16개 통과), DG-5F 모델 관절 20개 확인, 웹캠 손 추적, MuJoCo 원격조작과
-                            전송 지연 측정까지 진행했습니다.</p>
-                    </li>
-                    <li class="next">
-                        <time>다음</time>
-                        <p><b>ROS 2로 옮기기.</b> Ubuntu와 ROS 2 Jazzy를 설치하고 <code>retarget/</code>를 노드로 감싸
-                            <code>tesollo_ros2</code> mock, RViz와 연결합니다.
-                        </p>
-                    </li>
-                </ol>
-                <p class="note">이 과정에서 새로 익힌 개념: 정기구학(<code>mj_forward</code>), 관절 가동 범위(URDF limit, MuJoCo joint
-                    range), 상대 벡터 기반 회전 불변 각도, 사람과 로봇 사이 리타게팅, publisher/subscriber 구조.
-                    <a href="https://github.com/hyrki09/tele-delto/blob/main/docs/DEVLOG.md" target="_blank"
-                        rel="noopener">개발 일지 전체 보기</a>
+                <p class="para">
+                    카메라 앞에서 손을 쥐었다 펴면, 가상머신의 RViz 화면에서 테솔로 DG-5F 로봇 손 모델이 같은 동작을 따라 합니다.
+                    실물 로봇 대신 테솔로 공식 ROS 2 드라이버의 <b>mock hardware</b>로 구동했고, 로봇 쪽 인터페이스는 실물을 쓸 때와 같습니다.
                 </p>
 
-                <p class="stack-line">Python, MediaPipe, MuJoCo, NumPy, UDP, pytest, GitHub Actions</p>
+                <figure class="shot">
+                    <img src="assets/tele-delto/demo_ros2_webcam_teleop.gif" width="640" height="273" loading="lazy"
+                        alt="왼쪽 웹캠 화면에서 손을 쥐었다 펴면 오른쪽 RViz의 DG-5F 로봇 손 모델이 같은 동작을 따라 하는 데모" />
+                    <figcaption>웹캠 손 동작 → ROS 2 → 테솔로 드라이버(mock) → RViz의 DG-5F. 손이 화면에서 사라져 입력이 끊기면 마지막 자세를 유지합니다.</figcaption>
+                </figure>
+
+                <dl class="scale">
+                    <div><dt>DG-5F 관절</dt><dd>20개</dd></div>
+                    <div><dt>UDP 전송 지연</dt><dd>2.2 ms</dd></div>
+                    <div><dt>ROS 경로 처리</dt><dd>29.6 Hz</dd></div>
+                    <div><dt>웹캠 입력</dt><dd>14.6 Hz</dd></div>
+                    <div><dt>단위 테스트</dt><dd>21개</dd></div>
+                </dl>
+
+                <h3>왜 만들었나</h3>
+                <p class="para">
+                    로봇 손을 원격조작하거나 학습시키려면 사람 손 동작 데이터가 필요한데, 보통은 데이터 장갑이나 모션캡처 같은 고가 장비를 씁니다.
+                    웹캠과 공개 손 인식 모델(MediaPipe)만으로 손가락 관절 각도를 얻어 로봇 관절 값으로 바꿔 보기로 했습니다.
+                </p>
+                <p class="para">
+                    테솔로 ROS 2 튜토리얼은 리타겟팅 노드 자리에 손을 쥐었다 폈다만 반복하는 테스트 입력(<code>fake_target</code>)을 두고 있습니다.
+                    이 자리를 실제 사람 손 입력으로 바꾸면 테솔로가 실제로 쓰는 인터페이스(ROS 2 토픽, ros2_control)를 직접 다뤄볼 수 있다고 봤습니다.
+                </p>
+
+                <h3>전체 구조</h3>
+                <figure class="shot">
+                    <a href="assets/tele-delto/architecture.png" target="_blank" rel="noopener"><img
+                            src="assets/tele-delto/architecture.png" width="1344" height="968" loading="lazy"
+                            alt="Tele-Delto 전체 구조도. Mac에서 웹캠 손 추적과 각도 계산을 하고 UDP로 가상머신에 보내면, 내 노드가 /hand_target으로 발행하고 테솔로 브리지와 ros2_control을 거쳐 RViz에 표시된다" /></a>
+                    <figcaption>Mac에서 계산한 손가락 각도를 UDP로 가상머신에 보내고, 내 노드가 테솔로 튜토리얼의 입력 토픽 <code>/hand_target</code>으로 발행합니다. 브리지부터 아래는 테솔로와 ROS 2가 제공한 그대로입니다. 이미지를 누르면 원본 크기로 열립니다.</figcaption>
+                </figure>
+                <div class="scroll">
+                    <table class="compare stack">
+                        <tbody>
+                            <tr>
+                                <th scope="row">이 프로젝트에서 만든 것</th>
+                                <td>웹캠 손 추적과 각도 계산·EMA, 관절 매핑 설정(JSON), UDP 송수신, MuJoCo 원격조작, ROS 2 입력 노드와 launch 구성, 측정·분석 스크립트, 테스트와 CI</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">테솔로 공개 자료</th>
+                                <td>DG-5F 모델(MJCF, URDF), 공식 ROS 2 드라이버 <a href="https://github.com/tesollodelto/dg5f_ros2" target="_blank" rel="noopener">dg5f_ros2</a>, 튜토리얼 <a href="https://github.com/tesollodelto/tesollo_ros2_tutorial_example" target="_blank" rel="noopener">tesollo_ros2_tutorial_example</a>의 <code>hand_command_bridge</code></td>
+                            </tr>
+                            <tr>
+                                <th scope="row">ROS 2 기본 제공</th>
+                                <td>ros2_control(<code>JointTrajectoryController</code>, mock hardware), <code>robot_state_publisher</code>, RViz, rqt</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>처리 흐름</h3>
+                <ol class="flow">
+                    <li><b>Webcam</b></li>
+                    <li><b>MediaPipe</b> 랜드마크 21개</li>
+                    <li><b>관절 각도</b> 15개 + EMA</li>
+                    <li><b>UDP</b> 포트 9870</li>
+                    <li><b>udp_to_hand_target</b> 20관절 매핑</li>
+                    <li><b>hand_command_bridge</b> 한계·속도 제한</li>
+                    <li><b>ros2_control</b> mock</li>
+                    <li><b>RViz</b></li>
+                </ol>
+                <ul class="list">
+                    <li><b>회전과 상관없는 굽힘 각도.</b> 마디마다 이웃한 뼈 두 개를 벡터로 보고 내적으로 각도를 구합니다(손가락 5개 × 3마디 = 15개).
+                        손 위치나 회전과 상관없이 굽은 정도만 뽑히고, EMA 필터로 떨림을 줄입니다.</li>
+                    <li><b>최신 패킷만, 새 입력이 올 때만.</b> 내 노드는 가장 최근 패킷만 꺼내 DG-5F 관절 20개(<code>rj_dg_1_1</code> ~ <code>rj_dg_5_4</code>)의
+                        목표 각도로 바꾸고, 새 패킷이 올 때만 <code>/hand_target</code>(<code>sensor_msgs/JointState</code>)으로 발행합니다.
+                        손이 화면에서 사라지면 발행도 멈춰서, 브리지의 입력 끊김 보호가 그대로 동작합니다.</li>
+                    <li><b>안전 처리는 테솔로 브리지가.</b> <code>hand_command_bridge</code>가 목표를 URDF 관절 한계 안으로 자르고, 속도를 2.0 rad/s 이하로 제한해
+                        50 Hz로 컨트롤러에 넘깁니다. 입력이 0.3 s 끊기면 마지막 자세를 유지합니다.</li>
+                    <li><b>로봇이 바뀌어도 코드는 그대로.</b> 관절 매핑을 JSON 파일로 분리해, MuJoCo용과 ROS 2용 관절 이름이 달라도 같은 계산 코드를 씁니다.
+                        mock과 실물의 차이는 드라이버 쪽 하드웨어 플러그인(실물은 <code>delto_hardware</code>)입니다.</li>
+                </ul>
+
+                <h3>진행 과정</h3>
+                <ol class="log">
+                    <li>
+                        <span class="step">1</span>
+                        <p><b>Mac에서 손 인식 + MuJoCo.</b> 테솔로 공개 MJCF 모델(<a href="https://github.com/tesollodelto/tesollo_model" target="_blank" rel="noopener">tesollo_model</a>)을
+                            MuJoCo로 불러와 웹캠 손 동작으로 관절 20개를 움직였습니다. 웹캠과 시뮬레이터를 UDP로 연결된 두 프로세스로 나눠 전송 지연을 측정했습니다.</p>
+                    </li>
+                    <li>
+                        <span class="step">2</span>
+                        <p><b>ROS 2 환경 구축.</b> Apple Silicon Mac에 UTM으로 Ubuntu 24.04(arm64)와 ROS 2 Jazzy를 설치하고, 테솔로 드라이버와 튜토리얼을
+                            colcon으로 빌드해 작업공간을 오버레이로 쌓았습니다(ROS 2 기본 → 테솔로 → 내 패키지).</p>
+                    </li>
+                    <li>
+                        <span class="step">3</span>
+                        <p><b>드라이버를 mock으로 구동.</b> 실물 없이 mock hardware로 드라이버를 띄우고, RViz와 튜토리얼의 <code>grasp_demo</code>로 쥐었다 펴기를 확인했습니다.</p>
+                    </li>
+                    <li>
+                        <span class="step">4</span>
+                        <p><b>튜토리얼 입력 경로 확인.</b> <code>fake_target → /hand_target → hand_command_bridge → 컨트롤러</code> 경로에서 발행 주기(30.0 Hz)와
+                            입력 끊김 보호를 확인하고, rqt_graph로 구조를 기록했습니다.</p>
+                    </li>
+                    <li>
+                        <span class="step">5</span>
+                        <p><b>입력 노드 교체.</b> <code>udp_to_hand_target</code>을 ROS 2 Python 패키지로 만들고, 웹캠 없이 가짜 UDP 각도로 먼저 검증했습니다(29.6 Hz, 건너뛴 패킷 0개).</p>
+                    </li>
+                    <li>
+                        <span class="step">6</span>
+                        <p><b>웹캠 연결.</b> Mac에서 가짜 각도를 보내 네트워크 구간을 따로 확인한 뒤, 웹캠 입력을 연결해 RViz의 DG-5F가 손을 따라 움직이는 것을 확인했습니다.</p>
+                    </li>
+                </ol>
+
+                <p class="para">
+                    아래 두 rqt_graph에서 바뀐 것은 맨 아래 줄의 입력 노드 하나뿐입니다. 테솔로 드라이버(<code>/dg5f_right</code> 상자)와 브리지는 그대로입니다.
+                </p>
+                <div class="cols">
+                    <figure class="shot">
+                        <a href="assets/tele-delto/rqt_graph_before.png" target="_blank" rel="noopener"><img
+                                src="assets/tele-delto/rqt_graph_before.png" width="1400" height="874" loading="lazy"
+                                alt="rqt_graph before: 테솔로 튜토리얼의 fake_target 노드가 /hand_target에 발행하는 구조" /></a>
+                        <figcaption><b>before</b>: 테솔로 튜토리얼의 <code>fake_target</code>이 <code>/hand_target</code>에 발행</figcaption>
+                    </figure>
+                    <figure class="shot">
+                        <a href="assets/tele-delto/rqt_graph_after.png" target="_blank" rel="noopener"><img
+                                src="assets/tele-delto/rqt_graph_after.png" width="1400" height="849" loading="lazy"
+                                alt="rqt_graph after: 내 노드 udp_to_hand_target이 같은 자리에서 /hand_target에 발행하는 구조" /></a>
+                        <figcaption><b>after</b>: 내 노드 <code>udp_to_hand_target</code>이 같은 자리에서 웹캠 입력을 발행</figcaption>
+                    </figure>
+                </div>
+
+                <h3>결과</h3>
+                <p class="para">
+                    같은 ROS 경로가 가짜 입력으로는 29.6 Hz를 처리해, 웹캠 입력(14.6 Hz)의 병목이 ROS가 아니라 손 인식 구간임을 확인했습니다.
+                </p>
+                <div class="scroll">
+                    <table class="story stack">
+                        <thead>
+                            <tr>
+                                <th scope="col">지표</th>
+                                <th scope="col">결과</th>
+                                <th scope="col">조건</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row">원격조작 (MuJoCo)</th>
+                                <td data-l="결과">웹캠 손 동작을 따라 DG-5F 관절 20개가 실시간으로 움직임</td>
+                                <td data-l="조건">Mac 단독</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">프로세스 간 UDP 전송 지연</th>
+                                <td data-l="결과"><b>중앙값 2.2 ms,</b> p95 3.0 ms</td>
+                                <td data-l="조건">925프레임, 건너뛴 패킷 0개</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">원격조작 (ROS 2)</th>
+                                <td data-l="결과">웹캠 손 동작 → 테솔로 드라이버(mock) → RViz의 DG-5F</td>
+                                <td data-l="조건">UTM 가상머신, ROS 2 Jazzy</td>
+                            </tr>
+                            <tr>
+                                <th scope="row"><code>/hand_target</code>: 튜토리얼 <code>fake_target</code></th>
+                                <td data-l="결과"><b>평균 30.0 Hz,</b> 간격 표준편차 1.2 ms</td>
+                                <td data-l="조건"><code>ros2 topic hz</code>, 약 1,000개</td>
+                            </tr>
+                            <tr>
+                                <th scope="row"><code>/hand_target</code>: 내 노드 + 가짜 UDP 입력</th>
+                                <td data-l="결과"><b>평균 29.6 Hz,</b> 표준편차 3.7 ms, 건너뛴 패킷 0개</td>
+                                <td data-l="조건">약 5분, 9,315패킷</td>
+                            </tr>
+                            <tr>
+                                <th scope="row"><code>/hand_target</code>: 내 노드 + 웹캠</th>
+                                <td data-l="결과"><b>평균 14.6 Hz,</b> 표준편차 4.6 ms</td>
+                                <td data-l="조건">손이 화면 안에 있을 때, 최근 30개 기준</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">입력 끊김 보호</th>
+                                <td data-l="결과">입력이 0.3 s 끊기면 마지막 자세를 유지하고 경고 출력</td>
+                                <td data-l="조건">손을 화면 밖으로 이동</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">테스트 / CI</th>
+                                <td data-l="결과">단위 테스트 21개 통과, push마다 GitHub Actions 실행</td>
+                                <td data-l="조건"><code>make test</code></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>문제 해결</h3>
+                <p class="para">세 사례 모두 오류 메시지나 측정값에서 출발해 구간을 좁혀 원인을 찾았습니다.</p>
+                <div class="cols three">
+                    <div>
+                        <h3>웹캠 입력의 발행 주기가 낮게 측정됨</h3>
+                        <p class="para small">웹캠을 연결하니 평균 2.7~7.9 Hz가 나왔습니다. 메시지 간격 최댓값이 3.2 s여서 보니, 손이 화면 밖에 있던 시간이 평균에 섞여 있었습니다.
+                            손을 화면 안에 둔 채 최근 30개로 다시 재니 14.6 Hz로 안정적이었습니다. 같은 ROS 경로가 가짜 입력으로는 29.6 Hz를 처리하므로 병목은 웹캠과 손 인식 구간입니다.
+                            간격이 약 68 ms로 매우 일정해 어두운 곳에서 카메라가 프레임 수를 낮췄을 가능성을 의심하고 있고, 조명과 가상머신 부하를 바꿔 비교할 예정입니다.</p>
+                    </div>
+                    <div>
+                        <h3>MediaPipe가 설치는 되는데 실행되지 않음</h3>
+                        <p class="para small">시작하자마자 <code>built for macOS 15.0 which is newer than running OS</code> 오류로 종료됐습니다. 설치 정보에는 macOS 11 이상이라고
+                            적혀 있지만, 버전별 설치 파일의 라이브러리를 열어 보니 1.3.0은 실제로 macOS 15 이상을 요구했습니다.
+                            실행 중인 macOS 버전에 맞는 MediaPipe를 자동으로 고르도록 설치 스크립트를 고쳐, <code>make setup</code> 한 줄로 환경을 재현할 수 있게 했습니다.</p>
+                    </div>
+                    <div>
+                        <h3>RViz에 로봇 모델이 보이지 않음</h3>
+                        <p class="para small"><code>.bashrc</code>를 고치기 전에 열어 둔 터미널이라 테솔로 작업공간이 적용되지 않아 설정 파일 경로가 빈 값이 됐고,
+                            드라이버는 <code>/dg5f_right</code> 네임스페이스로 로봇 설명을 내보내는데 기본 설정은 <code>/robot_description</code>을 듣고 있었습니다.
+                            기준 좌표계를 <code>rl_dg_base</code>로, 토픽을 <code>/dg5f_right/robot_description</code>으로 맞춘 설정을 저장하고, 새 작업공간은 빌드 직후 <code>.bashrc</code>에 등록하도록 절차에 넣었습니다.</p>
+                    </div>
+                </div>
+
+                <div class="cols three">
+                    <div>
+                        <h3>배운 점</h3>
+                        <ul class="list small">
+                            <li>노드·토픽·메시지, launch, 파라미터, 네임스페이스, colcon 작업공간과 오버레이</li>
+                            <li>ros2_control은 컨트롤러와 하드웨어 플러그인이 분리돼 있어, mock과 실물이 설계도의 플러그인 한 줄 차이</li>
+                            <li>가짜 입력과 웹캠 입력을 비교하고 네트워크 구간만 따로 확인하는, 구간을 나눠 측정하는 디버깅</li>
+                            <li>구조 분리, 테스트, CI, 재현 가능한 설치 스크립트는 로봇 소프트웨어에도 그대로 통함</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3>한계</h3>
+                        <ul class="list small">
+                            <li>실물 없이 mock으로 검증. 실제 모터의 지연과 힘 제어는 확인하지 않음</li>
+                            <li>손가락 굽힘만 반영. 벌림과 손 전체 회전은 미반영</li>
+                            <li>웹캠 입력 14.6 Hz가 ROS 경로(30 Hz)보다 느리고, 원인은 아직 확정하지 못함</li>
+                            <li>가상머신은 실시간 커널이 아니라 ros2_control 제어 주기 경고(Overrun) 발생</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3>다음 단계</h3>
+                        <ul class="list small">
+                            <li>손 인식 속도 측정과 개선 (조명, 가상머신 부하, MediaPipe 설정 비교)</li>
+                            <li>펼친 손 보정, 손가락 벌림, 엄지 매핑 튜닝</li>
+                            <li>카메라 촬영부터 로봇 명령까지 전체 지연 측정 (두 기기 시계 동기화 포함)</li>
+                            <li>ROS 2 노드 자동 테스트(launch_testing) 추가</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <p class="note">데모 영상과 실행 방법은
+                    <a href="https://github.com/hyrki09/tele-delto" target="_blank" rel="noopener">저장소 README</a>와
+                    <a href="https://github.com/hyrki09/tele-delto/blob/main/docs/ROS2.md" target="_blank" rel="noopener">docs/ROS2.md</a>에 있습니다.
+                </p>
+
+                <p class="stack-line">Python, MediaPipe Hand Landmarker, NumPy, MuJoCo, ROS 2 (rclpy, ros2_control, RViz, rqt, colcon), pytest, GitHub Actions</p>
             </div>
         </section>
 
@@ -532,7 +639,7 @@
                 <dl class="skills">
                     <div>
                         <dt>로봇, 비전</dt>
-                        <dd>MediaPipe, MuJoCo, OpenCV, ROS 2 Jazzy <span class="learning">Tele-Delto를 만들며 독학 중</span>
+                        <dd>MediaPipe, MuJoCo, OpenCV, ROS 2 Jazzy (rclpy, ros2_control, RViz, colcon) <span class="learning">Tele-Delto를 만들며 독학 중</span>
                         </dd>
                     </div>
                     <div>

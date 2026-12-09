@@ -341,66 +341,6 @@ tbody th {
 }
 
 /* ===== Tele-Delto ===== */
-.split {
-    display: grid;
-    grid-template-columns: 280px minmax(0, 1fr);
-    gap: 36px;
-    align-items: start;
-}
-
-.drawing {
-    border: 1px solid var(--rule);
-    padding: 16px 12px 14px;
-}
-
-.drawing svg {
-    display: block;
-    width: 100%;
-    height: auto;
-}
-
-.drawing .bones polyline {
-    fill: none;
-    stroke: var(--ink);
-    stroke-width: 1.4;
-    stroke-linejoin: round;
-    stroke-linecap: round;
-}
-
-.drawing .joints circle {
-    fill: var(--bg);
-    stroke: var(--ink);
-    stroke-width: 1.4;
-}
-
-.drawing .joints circle.hl {
-    fill: var(--accent);
-    stroke: var(--accent);
-}
-
-.drawing .arc {
-    fill: none;
-    stroke: var(--accent);
-    stroke-width: 1.6;
-}
-
-.drawing .labels line {
-    stroke: var(--faint);
-    stroke-width: .8;
-}
-
-.drawing .labels text {
-    font-size: 12px;
-    fill: var(--muted);
-}
-
-.drawing figcaption {
-    margin-top: 10px;
-    font-size: .8rem;
-    line-height: 1.6;
-    color: var(--muted);
-}
-
 .flow {
     list-style: none;
     display: flex;
@@ -493,7 +433,8 @@ tbody th {
     border-bottom: 1px solid var(--rule);
 }
 
-.log time {
+.log time,
+.log .step {
     font-weight: 600;
     font-variant-numeric: tabular-nums;
 }
@@ -504,6 +445,7 @@ tbody th {
 }
 
 .log li.next time,
+.log li.next .step,
 .log li.next p {
     color: var(--faint);
 }
@@ -684,14 +626,9 @@ footer {
         margin-top: 12px;
     }
 
-    .split,
     .cols,
     .cols.three {
         grid-template-columns: minmax(0, 1fr);
-    }
-
-    .drawing {
-        max-width: 320px;
     }
 
     .site-header nav a:nth-child(1) {
